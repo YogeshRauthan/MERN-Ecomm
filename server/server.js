@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
@@ -7,10 +9,14 @@ const adminProductsRouter = require("./routes/admin/products-routes");
 const shopProductsRouter = require("./routes/shop/products-route");
 const shopCartRouter = require("./routes/shop/cart-routes");
 
+const mongoUri = process.env.MONGO_URI;
+if (!mongoUri) {
+  console.error("MONGO_URI is not set");
+  process.exit(1);
+}
+
 mongoose
-  .connect(
-    "mongodb+srv://yogeshrauthan00:YShZb1NVHP0ICkrM@cluster0.yt92f.mongodb.net"
-  )
+  .connect(mongoUri)
   .then(() => console.log("MongoDB connected"))
   .catch((error) => console.log(error));
 
